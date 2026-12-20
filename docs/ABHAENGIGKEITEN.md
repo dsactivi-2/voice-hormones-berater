@@ -47,6 +47,6 @@ Die drei Umgebungsvariablen, die die Skills nennen, sind genau die, die der Pake
 
 ## Offen
 
-- `tests/paket.py` läuft nur von Hand, mit einem Klon des Pakets daneben. Eine CI gibt es nicht.
+- Die Prüfungen auf GitHub holen das Paket ohne Anmeldung; das geht nur, solange `dsactivi-2/voice-hormones` öffentlich lesbar ist.
 - Das Plugin hat kein Icon (Hinweis von `claude plugin validate`).
 - Installation in Claude Desktop und Codex nicht getestet (`docs/PRUEFSTAND.md`).

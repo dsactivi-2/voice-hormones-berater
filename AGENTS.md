@@ -29,6 +29,7 @@ scripts/pakete.sh            prüft und baut dist/*.plugin und dist/*.skill
 scripts/katalog.py           erzeugt references/katalog.md aus einem Klon des Pakets
 tests/check.py               Manifeste, Versionen, Frontmatter, Verweise
 tests/paket.py               Abgleich mit einem Klon des Pakets: Stand, Skills, Katalog, Rezepte
+.github/workflows/pruefen.yml  Prüfungen für Pull Requests und main: beide Tests, Paketbau, gitleaks
 docs/                        Architektur, Benutzung, Installation, Abhängigkeiten, Entwicklung, Entscheidungen, Prüfstand
 docs/forschung/              Originale der arXiv-Recherche vom 14.12.2026
 ```
@@ -47,7 +48,7 @@ docs/forschung/              Originale der arXiv-Recherche vom 14.12.2026
 
 ## Arbeitsweise
 
-- `main` nur per PR. Branch `<type>/<kurz>`, Conventional Commits.
+- `main` nur per PR. Branch `<type>/<kurz>`, Conventional Commits. Ein PR wird erst gemergt, wenn die Prüfungen grün sind.
 - Versionen nach SemVer. Die Nummer steht gleich in `.claude-plugin/plugin.json`, `plugin.json` und `plugin.yaml`, dazu ein Abschnitt in `CHANGELOG.md` und die Stand-Zeile im `README.md`; `tests/check.py` prüft Manifeste und Changelog.
 - Doku im selben PR: Skill oder Agent geändert → `README.md`, `docs/ARCHITEKTUR.md`, `docs/BENUTZUNG.md`. Neue Paket-Version übernommen → `scripts/katalog.py` laufen lassen, Stand in `README.md`, `AGENTS.md` und `docs/PRUEFSTAND.md` nachziehen.
 - Ohne Freigabe des Owners nie: Release-Tag, Force-Push, Löschen, Sichtbarkeit des Repos ändern.
