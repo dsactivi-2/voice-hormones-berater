@@ -1,8 +1,14 @@
 # voice-hormones-berater
 
-Ein Plugin für Coding-Agenten (Claude Desktop, Claude Code, Codex, Hermes), das den ganzen Weg zu einem Hormon-Profil für [voice-hormones](https://github.com/dsactivi-2/voice-hormones) abdeckt: beraten, dosieren, eintragen, Hinweise schreiben, einbauen.
+Ein Plugin für Coding-Agenten (Claude Desktop, Claude Code, Codex, Hermes), das ein Hormon-Profil für [voice-hormones](https://github.com/dsactivi-2/voice-hormones) vom ersten Gedanken bis zum Einbau begleitet: beraten, dosieren, eintragen, Hinweise schreiben, einbauen.
 
-Stand: Version 0.5.0, passend zum Paket voice-hormones v0.3.1.
+Stand: Version 0.5.1, passend zum Paket voice-hormones v0.3.1. Reiner Text, kein Laufzeitcode.
+
+## Wofür
+
+voice-hormones gibt einem Voice- oder Chat-Agenten eine Gesprächslage: Das Modell meldet, was gerade passiert (Zeitdruck, Einwand, Ärger …), das Paket rechnet daraus fünf Werte und schickt der Agentin bei einem Wechsel einen Hinweis, wie sie ab jetzt spricht.
+
+Die Frage, die dieses Plugin beantwortet: **Welche Lagen und welche Werte braucht mein Agent, und warum?**
 
 ## Inhalt
 
@@ -10,86 +16,67 @@ Stand: Version 0.5.0, passend zum Paket voice-hormones v0.3.1.
 |---|---|---|
 | `hormon-berater` | Agent | Beratungsgespräch mit konkreten Werten und Begründung |
 | `hormon-berater-anleitung` | Skill | Ablauf: was kommt wann, welcher Skill ist zuständig |
-| `voice-hormones-dosierung` | Skill | welche Hormone, abschalten, Grundwerte, Deltas, Schwellen, Symptom → Änderung |
+| `voice-hormones-dosierung` | Skill | Lagen und Hormone wählen, auf null setzen, Grundwerte, Deltas, Schwellen, Symptom → Änderung |
 | `voice-hormones-profil` | Skill | Profil-Datei anlegen, ändern, prüfen, simulieren |
 | `voice-hormones-anweisungen` | Skill | Lage-Hinweise und Prompt-Abschnitte |
 | `voice-hormones-einbau` | Skill | Einbau in LiveKit-Agenten |
 | `voice-hormones-hermes` | Skill | Gesprächslage in Hermes-Agenten |
 
-Die vier Skills `-profil`, `-anweisungen`, `-einbau` und `-hermes` stammen aus dem Paket-Repo (`plugins/voice-hormones/skills`, Commit 3f9d3ba) und sind hier leicht ergänzt. Ändert sich das Paket, müssen sie hier nachgezogen werden.
+Dazu zwei Nachschlagedateien im Dosierungs-Skill: der Katalog aller sechs eingebauten Profile (erzeugt aus dem Paket) und die Kurzfassung der arXiv-Recherche mit 31 Arbeiten.
 
-## So ist es gedacht
+## Die Grundsätze
 
-Das Paket rechnet mit **fünf Hormonen** (`cortisol`, `dopamin`, `oxytocin`, `adrenalin`, `gaba`), Werten von 0 bis 1 und Regeln mit Schwellen. Ein Hormon wirkt nur über seine Regel. Dazu kommen die **Lagen**, die das Modell meldet; sie sind je Rolle verschieden (`stepsales_de` hat elf). Der Berater analysiert den Einsatzfall zuerst über die Lagen, dann über die Hormone.
+- **Fünf Hormone:** `cortisol`, `dopamin`, `oxytocin`, `adrenalin`, `gaba`. Alle fünf stehen in jedem Profil. Was ein Einsatzfall nicht braucht, wird auf null gesetzt, nie gelöscht.
+- **Lagen zuerst:** Die Lagen sind je Rolle verschieden. Der Berater passt einen Einsatzfall zuerst über die Lagen an, dann über die Hormone.
+- **Erst eingrenzen, dann drehen:** Klingt der Agent falsch, wird geklärt, ob es am Erkennen, Rechnen, Zustellen oder Wirken liegt. Nur ein Rechenfehler ist ein Fall für Werte.
+- **Nachgerechnet:** Jede Zahl im Dosierungs-Skill ist mit der Engine des Pakets geprüft.
+- **Entwurf bis zur Freigabe:** Der Berater schlägt vor. Geschrieben und eingeschaltet wird erst nach „bestätige“ des Owners.
 
-Alle fünf Hormone stehen in jedem Profil. `cortisol` und `gaba` bleiben immer aktiv, die anderen drei werden je Einsatzfall auf null gesetzt: Grundwert 0,00 **und** das Hormon aus den Deltas aller Lagen. Gelöscht wird keins, damit es sich jederzeit wieder einschalten lässt. Der Katalog aller eingebauten Profile liegt unter `skills/voice-hormones-dosierung/references/katalog.md`, die Kurzfassung der arXiv-Recherche (31 Arbeiten) unter `references/forschung.md` daneben. Beide liest der Berater bei Bedarf; ein RAG ist dafür nicht nötig.
+## Schnellstart
 
-Das Artefakt „Hormon-Regler“ zeigt ein Forschungsmodell mit zehn Hormonen von 0 bis 100. Es hilft, einen Charakter zu beschreiben. Was das Paket tut, zeigt nur `python -m voice_hormones simulieren`.
+**Claude Desktop:** `bash scripts/pakete.sh`, dann `dist/voice-hormones-berater.plugin` auf der Seite „Plugins“ über „Add“ → „Upload plugin“ hochladen. Danach das Plugin `voice-hormones` und einzeln gespeicherte voice-hormones-Skills abschalten, sonst sind sie doppelt.
 
-## Installation
+**Claude Code:** `claude --plugin-dir <Pfad zu diesem Repo>`
 
-### Claude Desktop und claude.ai
+**Hermes:** `hermes -p <profil> plugins install dsactivi-2/voice-hormones-berater --no-enable`, dann `enable`. Nicht getestet.
 
-```bash
-bash scripts/pakete.sh
-```
+Alle Wege mit Einzelheiten: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
-Das legt `dist/voice-hormones-berater.plugin` an. Auf der Seite „Plugins“ über „Add“ → „Upload plugin“ hochladen, soweit die Organisation das erlaubt. Updates kommen nicht von selbst; nach einer neuen Version erneut hochladen.
+Dann zum Beispiel:
 
-### Claude Code
+> Berate mich: welche Lagen und Hormone braucht mein Support-Bot im Chat?
 
-Aus einem Klon:
+> Adrenalin brauche ich für diesen Agenten nicht, setz es auf null.
 
-```bash
-claude --plugin-dir ~/voice-hormones-berater
-```
+> Mein Telesales-Agent wirkt pushy, was ändere ich?
 
-### Hermes
+Mehr Beispiele und der ganze Weg: [docs/BENUTZUNG.md](docs/BENUTZUNG.md).
 
-Format wie beim Plugin `voice-hormones` (Agent Plugins 1.0.0, `plugin.json` im Wurzelordner):
+## Dokumentation
 
-```bash
-hermes -p <profil> plugins install <owner>/voice-hormones-berater --no-enable
-hermes -p <profil> plugins enable voice-hormones-berater
-hermes -p <profil> tools enable --platform cli skills
-```
-
-Skills aus Plugins stehen in Hermes nicht in `hermes skills list`. Das Modell lädt sie mit `skill_view("voice-hormones-berater:voice-hormones-dosierung")`; im Auftrag den Skill deshalb mit Namen nennen. Der Agent `hormon-berater` ist eine Claude-Funktion; in Hermes übernehmen `hormon-berater-anleitung` und `voice-hormones-dosierung` seine Aufgabe. In Hermes noch nicht getestet.
-
-## Benutzung
-
-| Du sagst | Es greift |
+| | |
 |---|---|
-| „Wie gehe ich beim Hormon-Profil vor?“ | `hormon-berater-anleitung` |
-| „Berate mich: welche Hormone braucht mein Support-Bot im Chat?“ | Agent `hormon-berater` |
-| „Adrenalin brauche ich hier nicht, schalte es ab.“ | `voice-hormones-dosierung`, dann `voice-hormones-profil` |
-| „Mein Telesales-Agent wirkt pushy, was ändere ich?“ | `voice-hormones-dosierung` |
-| „Trag die Werte ins Profil ein und simuliere.“ | `voice-hormones-profil` |
-| „Schreib den Hinweis für das Wärme-Profil neu.“ | `voice-hormones-anweisungen` |
-| „Bau das in meinen LiveKit-Agenten ein.“ | `voice-hormones-einbau` |
-| „Gib meinem Hermes-Bot eine Gesprächslage.“ | `voice-hormones-hermes` |
+| [docs/BENUTZUNG.md](docs/BENUTZUNG.md) | Anleitung für Menschen |
+| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Installieren, alte Einträge abschalten |
+| [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) | Wie das Paket rechnet, wie die Bausteine zusammenspielen |
+| [docs/ENTSCHEIDUNGEN.md](docs/ENTSCHEIDUNGEN.md) | Was entschieden ist und warum |
+| [docs/PRUEFSTAND.md](docs/PRUEFSTAND.md) | Was geprüft ist und was nicht |
+| [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md) | Prüfen, bauen, Paket-Version übernehmen |
+| [docs/forschung/](docs/forschung/) | Originale der arXiv-Recherche |
+| [AGENTS.md](AGENTS.md) | Regeln für Coding-Agenten in diesem Repo |
+| [CHANGELOG.md](CHANGELOG.md) | Versionen |
 
-Der übliche Weg:
+## Was nicht geprüft ist
 
-1. Rolle, Kanal (Telefon oder Chat), Plattform (LiveKit oder Hermes) und gewünschtes Auftreten nennen.
-2. Beraten lassen. Ergebnis ist ein Block mit Ausgangsprofil, aktiven und abgeschalteten Hormonen und den geänderten Werten, als Entwurf.
-3. Mit „bestätige“ freigeben. Erst dann wird eine Profil-Datei geschrieben.
-4. Profil prüfen und simulieren lassen, Hinweise anpassen lassen, einbauen lassen. Neu eingebaut ist immer zuerst aus.
-5. Drei Testgespräche: glatt, harter Einwand, Beleidigung. Bei Abweichung eine Sache ändern und wiederholen.
+Installation in Claude Desktop, Hermes und Codex; Zustellung der Hinweise mit LiveKit; Wirkung im echten Gespräch. Einzelheiten in [docs/PRUEFSTAND.md](docs/PRUEFSTAND.md).
 
-## Entwicklung
+## Herkunft
 
-```bash
-python3 tests/check.py     # Manifeste, Versionen, Frontmatter, Verweise
-bash scripts/pakete.sh     # prüft und baut dist/
-python3 scripts/katalog.py ~/voice-hormones > skills/voice-hormones-dosierung/references/katalog.md   # nach einer neuen Paket-Version
-```
-
-Bei einer neuen Version die Nummer in `.claude-plugin/plugin.json` und `plugin.json` gleich setzen und einen Abschnitt in `CHANGELOG.md` anlegen; `tests/check.py` prüft beides.
+Die Skills `-profil`, `-anweisungen`, `-einbau` und `-hermes` stammen aus dem Paket-Repo (`plugins/voice-hormones/skills`, Commit 3f9d3ba) und sind hier um Verweise auf die Dosierung ergänzt. Ändert sich das Paket, werden sie nachgezogen.
 
 ## Hilfsmittel außerhalb des Repos
 
-- Artefakt „Hormon-Regler“: https://claude.ai/artifact/9FJ9NegKyQT6DDYyMzfj5r
-- Sheet „Hormon-Katalog voice-hormones“ (Quellen, 27 Paper): https://claude.ai/artifact/6CeGqFzxWbSTDdv1NoKnMT
+- Artefakt „Hormon-Regler“: https://claude.ai/artifact/9FJ9NegKyQT6DDYyMzfj5r (Forschungsmodell mit zehn Hormonen, nicht das Paket)
+- Sheet „Hormon-Katalog voice-hormones“: https://claude.ai/artifact/6CeGqFzxWbSTDdv1NoKnMT
 
 Keine MCP-Server, keine Umgebungsvariablen, keine Secrets.

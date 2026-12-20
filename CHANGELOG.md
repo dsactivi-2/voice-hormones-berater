@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.1] – 2026-12-20
+
+### Added
+- `AGENTS.md` und `CLAUDE.md` mit den Regeln für die Arbeit am Repo.
+- Projektdokumentation unter `docs/`: Architektur, Benutzung, Installation, Entwicklung, Entscheidungen, Prüfstand.
+- Originale der arXiv-Recherche unter `docs/forschung/`.
+
+### Changed
+- `README.md` neu geschrieben.
+
 ## [0.5.0] – 2026-12-20
 
 ### Added

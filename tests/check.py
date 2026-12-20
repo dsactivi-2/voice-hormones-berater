@@ -63,10 +63,21 @@ for agent_md in sorted(ROOT.glob("agents/*.md")):
 known = skills | agent_names
 pattern = re.compile(r"`((?:voice-hormones|hormon-berater)-?[a-z-]*)`")
 outside = {"voice-hormones", "voice-hormones-lage", "voice-hormones-berater"}  # Paket, Hermes-Plugin, dieses Plugin
-for md in [*ROOT.glob("skills/**/*.md"), *ROOT.glob("agents/*.md"), ROOT / "README.md"]:
+docs = [p for p in ROOT.glob("docs/*.md")]
+for md in [*ROOT.glob("skills/**/*.md"), *ROOT.glob("agents/*.md"), ROOT / "README.md", ROOT / "AGENTS.md", *docs]:
     for ref in pattern.findall(md.read_text(encoding="utf-8")):
         if ref not in known and ref not in outside:
             errors.append(f"{md.relative_to(ROOT)}: Verweis auf unbekannten Baustein `{ref}`")
+
+# Relative Links in README, AGENTS und docs müssen auf vorhandene Dateien zeigen.
+for md in [ROOT / "README.md", ROOT / "AGENTS.md", *ROOT.glob("docs/**/*.md"), *ROOT.glob("skills/**/SKILL.md")]:
+    for target in re.findall(r"\]\(([^)#]+?)(?:#[^)]*)?\)", md.read_text(encoding="utf-8")):
+        if "://" in target or target.startswith("mailto:"):
+            continue
+        if not (md.parent / target).exists():
+            errors.append(f"{md.relative_to(ROOT)}: Link zeigt ins Leere: {target}")
+if (ROOT / "CLAUDE.md").read_text(encoding="utf-8").strip() != "@AGENTS.md":
+    errors.append("CLAUDE.md muss genau @AGENTS.md enthalten")
 
 if errors:
     print("\n".join(sorted(set(errors))), file=sys.stderr)
