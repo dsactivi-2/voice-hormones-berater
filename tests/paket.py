@@ -62,7 +62,18 @@ for path in sorted(upstream.rglob("*.md")):
 fresh = subprocess.run(
     [sys.executable, str(ROOT / "scripts/katalog.py"), str(PKG)], capture_output=True, text=True
 ).stdout
-if fresh != (ROOT / "skills/voice-hormones-dosierung/references/katalog.md").read_text(encoding="utf-8"):
+
+
+def without_stamp(text: str) -> str:
+    """Die Zeile mit dem Commit zählt nicht: ein Doku-Commit im Paket ändert den Katalog nicht."""
+    return "\n".join(line for line in text.splitlines() if not line.startswith("Erzeugt mit "))
+
+
+if not fresh.strip():
+    errors.append("scripts/katalog.py hat nichts ausgegeben")
+elif without_stamp(fresh) != without_stamp(
+    (ROOT / "skills/voice-hormones-dosierung/references/katalog.md").read_text(encoding="utf-8")
+):
     errors.append("references/katalog.md ist nicht aktuell: mit scripts/katalog.py neu erzeugen")
 
 # 4 · Zahlen der Dosierung

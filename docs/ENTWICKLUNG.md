@@ -25,6 +25,20 @@ bash scripts/pakete.sh     # prüft, dann dist/voice-hormones-berater.plugin und
 - `references/katalog.md` ist aktuell,
 - jedes Rezept aus `voice-hormones-dosierung` liefert mit der Engine das Profil, das im Text steht.
 
+## Prüfungen auf GitHub
+
+`.github/workflows/pruefen.yml` läuft bei jedem Pull Request und bei jedem Stand auf `main`:
+
+| Prüfung | Was sie tut |
+|---|---|
+| Plugin (Python 3.11) und Plugin (Python 3.13) | `tests/check.py`, Python-Dateien übersetzen, Paket `voice-hormones` am Tag `v0.3.1` holen, `tests/paket.py`, `scripts/pakete.sh` |
+| Secrets (gitleaks) | durchsucht die ganze Historie nach Zugangsdaten; gitleaks kommt als feste Version mit Prüfsumme |
+
+- Die Actions sind auf einen Commit festgelegt. Dependabot schlägt monatlich neue Versionen vor.
+- Bei einer neuen Paket-Version `PAKET_TAG` im Workflow und `EXPECTED` in `tests/paket.py` zusammen ändern.
+- Der Abgleich holt das Paket ohne Anmeldung. Wird `dsactivi-2/voice-hormones` privat, braucht der Workflow ein Token mit Lesezugriff als Secret.
+- `pip-audit` gibt es nicht: Dieses Repo hat keine Python-Abhängigkeiten, die es prüfen könnte. Die Abhängigkeiten des Pakets gehören in dessen Repo.
+
 ## Eine Zahl in der Dosierung ändern
 
 1. Klon des Pakets bereitstellen, auf dem Stand, der in `AGENTS.md` steht.

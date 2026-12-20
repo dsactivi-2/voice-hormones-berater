@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- `.github/workflows/pruefen.yml`: Prüfungen für jeden Pull Request und jeden Stand auf `main` – `tests/check.py`, `tests/paket.py` gegen das Paket v0.3.1 (Python 3.11 und 3.13), Paketbau, gitleaks über die ganze Historie.
+- `.github/dependabot.yml`: monatliche Updates für die verwendeten GitHub Actions.
+
+### Changed
+- `tests/paket.py` vergleicht den Katalog ohne die Zeile mit dem Commit; ein Doku-Commit im Paket lässt den Test nicht mehr scheitern.
+
 ## [0.5.2] – 2026-12-20
 
 ### Added
