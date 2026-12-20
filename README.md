@@ -2,7 +2,7 @@
 
 Ein Plugin für Coding-Agenten (Claude Desktop, Claude Code, Codex, Hermes), das ein Hormon-Profil für [voice-hormones](https://github.com/dsactivi-2/voice-hormones) vom ersten Gedanken bis zum Einbau begleitet: beraten, dosieren, eintragen, Hinweise schreiben, einbauen.
 
-Stand: Version 0.5.1, passend zum Paket voice-hormones v0.3.1. Reiner Text, kein Laufzeitcode.
+Stand: Version 0.5.2, passend zum Paket voice-hormones v0.3.1. Text für Coding-Agenten; einziger Code ist der Hermes-Einstieg, der die Skills anmeldet.
 
 ## Wofür
 
@@ -36,9 +36,9 @@ Dazu zwei Nachschlagedateien im Dosierungs-Skill: der Katalog aller sechs eingeb
 
 **Claude Desktop:** `bash scripts/pakete.sh`, dann `dist/voice-hormones-berater.plugin` auf der Seite „Plugins“ über „Add“ → „Upload plugin“ hochladen. Danach das Plugin `voice-hormones` und einzeln gespeicherte voice-hormones-Skills abschalten, sonst sind sie doppelt.
 
-**Claude Code:** `claude --plugin-dir <Pfad zu diesem Repo>`
+**Claude Code:** `/plugin install voice-hormones-berater --marketplace dsactivi-2/voice-hormones-berater`, oder ohne Installation `claude --plugin-dir <Pfad zu diesem Repo>`
 
-**Hermes:** `hermes -p <profil> plugins install dsactivi-2/voice-hormones-berater --no-enable`, dann `enable`. Nicht getestet.
+**Hermes:** `hermes -p <profil> plugins install dsactivi-2/voice-hormones-berater --enable`, dann `hermes -p <profil> tools enable --platform cli skills`.
 
 Alle Wege mit Einzelheiten: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 

@@ -2,7 +2,7 @@
 
 ## Was das Plugin ist
 
-Reiner Text für Coding-Agenten. Das Plugin rechnet nichts selbst und läuft nie in einem Gespräch mit. Es sagt einem Coding-Agenten (Claude, Codex, Hermes), wie er ein Hormon-Profil für das Paket [voice-hormones](https://github.com/dsactivi-2/voice-hormones) berät, schreibt und einbaut.
+Text für Coding-Agenten, dazu ein kleiner Hermes-Einstieg (`__init__.py`), der die Skills anmeldet. Das Plugin rechnet nichts selbst und läuft nie in einem Gespräch mit. Es sagt einem Coding-Agenten (Claude, Codex, Hermes), wie er ein Hormon-Profil für das Paket [voice-hormones](https://github.com/dsactivi-2/voice-hormones) berät, schreibt und einbaut.
 
 ```
 Mensch ──fragt──▶ Coding-Agent mit diesem Plugin ──schreibt──▶ Profil (TOML) + Einbau

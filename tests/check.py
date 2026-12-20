@@ -40,6 +40,16 @@ if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", claude.get("name", "")):
 if f"## [{claude.get('version')}]" not in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"):
     errors.append("CHANGELOG.md hat keinen Abschnitt für die aktuelle Version")
 
+hermes = (ROOT / "plugin.yaml").read_text(encoding="utf-8")
+for key in ("name", "version"):
+    if not re.search(rf"^{key}: {re.escape(str(claude.get(key)))}$", hermes, re.M):
+        errors.append(f"plugin.yaml: {key} passt nicht zu den Manifesten")
+if "def register(ctx)" not in (ROOT / "__init__.py").read_text(encoding="utf-8"):
+    errors.append("__init__.py ohne register(ctx): Hermes lädt das Plugin nicht")
+market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+if [p.get("name") for p in market.get("plugins", [])] != [claude.get("name")]:
+    errors.append(".claude-plugin/marketplace.json: Plugin-Eintrag passt nicht zum Manifest")
+
 skills: set[str] = set()
 for skill_md in sorted(ROOT.glob("skills/*/SKILL.md")):
     fm = frontmatter(skill_md)

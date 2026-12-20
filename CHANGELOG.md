@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.2] – 2026-12-20
+
+### Added
+- Hermes-Einstieg `plugin.yaml` und `__init__.py`. Ohne sie installiert Hermes 0.19.0 das Plugin zwar, lädt aber keinen Skill.
+- `.claude-plugin/marketplace.json`: Installation in Claude Code über den Marktplatz.
+- `tests/paket.py`: gleicht das Plugin mit einem Klon des Pakets ab (Stand, übernommene Skills, Katalog, 32 Rezepte der Dosierung gegen die Engine).
+
+### Fixed
+- `voice-hormones-dosierung`: Das Beispiel `reklamation` stimmte nicht. Mit `cortisol = 0.20` löst auch Stärke hoch keine `deeskalation` aus (Wert 0,50, Schwelle 0,60). Richtig ist `cortisol = 0.30`. Gefunden von `tests/paket.py`.
+- Doku: Installation in Hermes und Claude Code beschreibt jetzt, was getestet ist.
+
 ## [0.5.1] – 2026-12-20
 
 ### Added

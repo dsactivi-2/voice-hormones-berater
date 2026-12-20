@@ -13,5 +13,5 @@ for dir in skills/*/; do
   echo "dist/$name.skill"
 done
 rm -f dist/voice-hormones-berater.plugin
-zip -qr dist/voice-hormones-berater.plugin .claude-plugin plugin.json agents skills README.md CHANGELOG.md
+zip -qr dist/voice-hormones-berater.plugin .claude-plugin plugin.json plugin.yaml __init__.py agents skills README.md CHANGELOG.md
 echo "dist/voice-hormones-berater.plugin"

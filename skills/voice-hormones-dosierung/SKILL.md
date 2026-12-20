@@ -11,6 +11,8 @@ Maßgeblich ist das Paket im Repo `dsactivi-2/voice-hormones` (`docs/PROFIL.md`,
 
 **Nachschlagen:** [`references/katalog.md`](references/katalog.md) enthält für alle sechs eingebauten Profile die Hormone mit Grundwert, jede Lage mit ihren Deltas und die Regeln mit Schwellen. Lies den Abschnitt des Ausgangsprofils, bevor du Zahlen nennst. [`references/forschung.md`](references/forschung.md) fasst die arXiv-Recherche zusammen: was die fünf Werte bedeuten, welche Eigenheiten die Rechnung hat und in welcher Reihenfolge ein Fehler eingegrenzt wird. Lies sie bei jeder Beschwerde über das Verhalten und bei jedem Wunsch nach mehr Hormonen oder anderer Dynamik.
 
+Beide Nachschlagedateien liegen im Ordner `references/` neben dieser Datei. Liefert das Werkzeug, mit dem der Skill geladen wurde, sie nicht aus (so `skill_view` in Hermes bei Plugin-Skills), lies sie als Datei aus dem Plugin-Ordner. Alle Angaben des Katalogs gibt auch `python -m voice_hormones tabellen <profil>` im Klon des Pakets aus.
+
 ## So rechnet das Paket
 
 Jede Empfehlung muss in diese Mechanik passen, sonst hat sie keine Wirkung:
@@ -34,7 +36,7 @@ Frag, was die Gesprächspartner in diesem Einsatzfall typischerweise sagen, und 
 
 - **Behalten:** jede Lage, die im Einsatzfall vorkommt.
 - **Streichen:** Lagen, die nie vorkommen, etwa `kaufsignal` bei einem reinen Auskunfts-Bot. Weniger Lagen heißt weniger Verwechslung beim Melden. Geprüft: Eine gestrichene Lage kann danach nicht mehr gemeldet werden, `pruefen` bleibt OK.
-- **Ergänzen:** Situationen, die fehlen, etwa `reklamation`. Eine neue Lage braucht einen `text`, der am Gesagten hängt und sich mit keiner anderen Lage überschneidet, und `deltas` nach dem Vorbild einer ähnlichen Lage. Geprüft: `reklamation` mit `cortisol = 0.20, dopamin = -0.10` führt bei Stärke mittel zu keinem Wechsel, bei hoch zu `deeskalation`.
+- **Ergänzen:** Situationen, die fehlen, etwa `reklamation`. Eine neue Lage braucht einen `text`, der am Gesagten hängt und sich mit keiner anderen Lage überschneidet, und `deltas` nach dem Vorbild einer ähnlichen Lage. Geprüft: `reklamation` mit `cortisol = 0.30, dopamin = -0.10` führt bei Stärke mittel zu keinem Wechsel, bei hoch zu `deeskalation`.
 - **Nie anfassen:** `neutral` (ohne sie meldet `pruefen` einen Fehler), `schlechte_nachricht` und `endgueltiges_nein`.
 
 Wird eine Lage gestrichen oder ergänzt, die Aufzählung in `voice_section` mit anpassen; `backend_section` setzt die Liste über `{situations}` selbst ein.
