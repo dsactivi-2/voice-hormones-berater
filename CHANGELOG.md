@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0] – 2026-12-20
+
+### Added
+- `skills/voice-hormones-dosierung/references/forschung.md`: Kurzfassung der arXiv-Recherche vom 14.12.2026 (31 Arbeiten) samt Nachprüfung. Die Rechenbeispiele der Recherche sind mit voice-hormones 0.3.1 nachgerechnet.
+- Dosierung und Agent: Ursache erst eingrenzen (Erkennen, Rechnen, Zustellen, Wirken), bevor Werte geändert werden.
+
+### Changed
+- Symptom-Tabelle: bei „bleibt zu lange“ und „springt hin und her“ zuerst fehlende oder doppelte Meldungen ausschließen.
+
 ## [0.4.0] – 2026-12-20
 
 ### Added

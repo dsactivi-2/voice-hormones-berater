@@ -12,7 +12,7 @@ Dieses Plugin deckt den Weg von „welche Hormone braucht mein Agent?“ bis zum
 | Baustein | Art | Zuständig für |
 |---|---|---|
 | `hormon-berater` | Agent | Beratungsgespräch: Auswahl, Werte, Diagnose, mit Begründung und Widerspruch |
-| `voice-hormones-dosierung` | Skill | Einsatzfall analysieren: welche Lagen, welche Hormone, auf null setzen, Grundwerte, Deltas, Schwellen, Symptom → Änderung; Katalog aller eingebauten Profile unter `references/katalog.md` |
+| `voice-hormones-dosierung` | Skill | Einsatzfall analysieren: welche Lagen, welche Hormone, auf null setzen, Grundwerte, Deltas, Schwellen, Symptom → Änderung; Katalog aller eingebauten Profile unter `references/katalog.md`, Kurzfassung der arXiv-Recherche unter `references/forschung.md` |
 | `voice-hormones-profil` | Skill | Profil-Datei kopieren, ändern, `pruefen`, `simulieren`, Szenarien |
 | `voice-hormones-anweisungen` | Skill | Lage-Hinweise, Lagen-Texte, Prompt-Abschnitte |
 | `voice-hormones-einbau` | Skill | Paket in einen LiveKit-Agenten einbauen |
@@ -30,7 +30,7 @@ Außerhalb des Plugins: das Paket-Repo `dsactivi-2/voice-hormones` (maßgeblich,
 6. **Hinweise schreiben.** Mit `voice-hormones-anweisungen`, wenn sich Ton oder Verhalten in einem Profil ändern soll.
 7. **Einbauen.** LiveKit: `voice-hormones-einbau`. Hermes: `voice-hormones-hermes`. Neu eingebaut ist immer zuerst ausgeschaltet.
 8. **Prüfen.** Drei Verläufe mit `simulieren` und danach im Gespräch: glatt, harter Einwand, Beleidigung. Dazu die Szenarien mit Falle und Gegenproben aus `voice-hormones-profil`.
-9. **Nachstellen.** Bei Beschwerden zurück zu Schritt 3, Tabelle „Anpassen nach Symptom“. Eine Änderung, dann wieder prüfen.
+9. **Nachstellen.** Bei Beschwerden erst die Ursache eingrenzen (Erkennen, Rechnen, Zustellen, Wirken; `voice-hormones-dosierung`, Schritt 4). Nur wenn es an der Rechnung liegt, zurück zu Schritt 3. Eine Änderung, dann wieder prüfen.
 
 ## Einstieg nach Anliegen
 

@@ -2,7 +2,7 @@
 
 Ein Plugin für Coding-Agenten (Claude Desktop, Claude Code, Codex, Hermes), das den ganzen Weg zu einem Hormon-Profil für [voice-hormones](https://github.com/dsactivi-2/voice-hormones) abdeckt: beraten, dosieren, eintragen, Hinweise schreiben, einbauen.
 
-Stand: Version 0.4.0, passend zum Paket voice-hormones v0.3.1.
+Stand: Version 0.5.0, passend zum Paket voice-hormones v0.3.1.
 
 ## Inhalt
 
@@ -22,7 +22,7 @@ Die vier Skills `-profil`, `-anweisungen`, `-einbau` und `-hermes` stammen aus d
 
 Das Paket rechnet mit **fünf Hormonen** (`cortisol`, `dopamin`, `oxytocin`, `adrenalin`, `gaba`), Werten von 0 bis 1 und Regeln mit Schwellen. Ein Hormon wirkt nur über seine Regel. Dazu kommen die **Lagen**, die das Modell meldet; sie sind je Rolle verschieden (`stepsales_de` hat elf). Der Berater analysiert den Einsatzfall zuerst über die Lagen, dann über die Hormone.
 
-Alle fünf Hormone stehen in jedem Profil. `cortisol` und `gaba` bleiben immer aktiv, die anderen drei werden je Einsatzfall auf null gesetzt: Grundwert 0,00 **und** das Hormon aus den Deltas aller Lagen. Gelöscht wird keins, damit es sich jederzeit wieder einschalten lässt. Der Katalog aller eingebauten Profile liegt unter `skills/voice-hormones-dosierung/references/katalog.md`.
+Alle fünf Hormone stehen in jedem Profil. `cortisol` und `gaba` bleiben immer aktiv, die anderen drei werden je Einsatzfall auf null gesetzt: Grundwert 0,00 **und** das Hormon aus den Deltas aller Lagen. Gelöscht wird keins, damit es sich jederzeit wieder einschalten lässt. Der Katalog aller eingebauten Profile liegt unter `skills/voice-hormones-dosierung/references/katalog.md`, die Kurzfassung der arXiv-Recherche (31 Arbeiten) unter `references/forschung.md` daneben. Beide liest der Berater bei Bedarf; ein RAG ist dafür nicht nötig.
 
 Das Artefakt „Hormon-Regler“ zeigt ein Forschungsmodell mit zehn Hormonen von 0 bis 100. Es hilft, einen Charakter zu beschreiben. Was das Paket tut, zeigt nur `python -m voice_hormones simulieren`.
 

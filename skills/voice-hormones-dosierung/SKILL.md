@@ -9,7 +9,7 @@ Dieser Skill sagt, **welche Werte** in ein voice-hormones-Profil gehören und wa
 
 Maßgeblich ist das Paket im Repo `dsactivi-2/voice-hormones` (`docs/PROFIL.md`, `src/voice_hormones/engine.py`). Ist es erreichbar, geht es diesem Skill vor. Stand dieses Skills: Paket v0.3.1.
 
-**Nachschlagen:** [`references/katalog.md`](references/katalog.md) enthält für alle sechs eingebauten Profile die Hormone mit Grundwert, jede Lage mit ihren Deltas und die Regeln mit Schwellen. Lies den Abschnitt des Ausgangsprofils, bevor du Zahlen nennst.
+**Nachschlagen:** [`references/katalog.md`](references/katalog.md) enthält für alle sechs eingebauten Profile die Hormone mit Grundwert, jede Lage mit ihren Deltas und die Regeln mit Schwellen. Lies den Abschnitt des Ausgangsprofils, bevor du Zahlen nennst. [`references/forschung.md`](references/forschung.md) fasst die arXiv-Recherche zusammen: was die fünf Werte bedeuten, welche Eigenheiten die Rechnung hat und in welcher Reihenfolge ein Fehler eingegrenzt wird. Lies sie bei jeder Beschwerde über das Verhalten und bei jedem Wunsch nach mehr Hormonen oder anderer Dynamik.
 
 ## So rechnet das Paket
 
@@ -87,6 +87,15 @@ Grenzen:
 
 ## Schritt 4: Anpassen nach Symptom
 
+**Erst eingrenzen, dann drehen.** Ein falsches Verhalten hat vier mögliche Ursachen, und nur eine davon sind die Werte:
+
+1. **Erkennen:** Das Modell meldet die falsche Lage, die falsche Stärke oder gar nicht. → Texte der Lagen, `voice-hormones-anweisungen`.
+2. **Rechnen:** Die richtige Meldung führt zum falschen Profil. → Grundwerte, Deltas, Schwellen, diese Tabelle.
+3. **Zustellen:** Der Hinweis kommt nicht, doppelt oder zu spät an. → Einbau.
+4. **Wirken:** Der Hinweis kommt an, die Antwort folgt ihm nicht. → Hinweis-Text, `voice-hormones-anweisungen`.
+
+Stufe 2 lässt sich sofort klären: die Lagen, die im Gespräch gemeldet wurden oder hätten gemeldet werden sollen, in `simulieren` geben. Stimmt das Profil dort, liegt es nicht an den Werten. Die Recherche empfiehlt ausdrücklich, zuerst zu prüfen, ob der richtige Hinweis wirkt, bevor Werte geändert werden (`references/forschung.md`).
+
 Die Zahlen gelten für `stepsales_de` und sind dort mit der Engine nachgerechnet. In einem anderen Profil vor dem Vorschlag mit `simulieren` prüfen, ob die Änderung die Schwelle wirklich überschreitet oder unterschreitet: Eine Schwelle, die genau auf dem erreichten Wert liegt, ändert nichts.
 
 | „Der Agent …“ | Änderung im Profil |
@@ -98,8 +107,8 @@ Die Zahlen gelten für `stepsales_de` und sind dort mit der Engine nachgerechnet
 | wird zu schnell defensiv | `cortisol` Grundwert 0,20 → 0,15, oder `deeskalation` erst ab 0,65 |
 | reagiert auf Ärger zu spät | bei Stärke mittel löst `gereizt` schon aus (0,60). Soll auch schwach gezeigter Ärger reichen: `deeskalation` ab 0,40. Nebenwirkung: Dann löst auch `skepsis` bei mittel aus. Sonst den `text` der Lage `gereizt` schärfen |
 | gibt nicht auf, hakt nach | `gaba` Grundwert 0,10 → 0,20, `beenden` ab 0,70 |
-| bleibt zu lange in einer Lage | `decay` 0,3 → 0,4 (wirkt auf alle Hormone) |
-| springt zu oft hin und her | `decay` senken, oder `max_hints` prüfen |
+| bleibt zu lange in einer Lage | zuerst prüfen, ob nach dem Ende der Lage überhaupt gemeldet wird: Abgeklungen wird nur bei einer Meldung, und eine einzelne `neutral`-Meldung reicht oft nicht. Dann `decay` 0,3 → 0,4 (wirkt auf alle Hormone) |
+| springt zu oft hin und her | zuerst doppelte Meldungen ausschließen. Dann `decay` senken. Nach acht Hinweisen (`max_hints`) wechselt das Profil nicht mehr |
 | verhält sich im richtigen Profil falsch | kein Wert, sondern der Hinweis: `voice-hormones-anweisungen` |
 
 Erst klären, ob das falsche **Profil** gilt (Werte ändern) oder das richtige Profil den falschen **Ton** hat (Hinweis ändern). `simulieren` zeigt, welches Profil eine Folge von Lagen erreicht.
@@ -114,6 +123,8 @@ Das Sheet „Hormon-Katalog voice-hormones“ führt 31 Substanzen aus 27 Papern
 4. eine Regel mit Schwelle und einem neuen Profil,
 5. einen Hinweis für dieses Profil,
 6. Szenarien, die zeigen, dass das neue Profil erreicht und wieder verlassen wird.
+
+Die arXiv-Recherche empfiehlt, die fünf Werte vorerst zu behalten: Für sie gibt es keine direkte Validierung, für zusätzliche erst recht nicht (`references/forschung.md`).
 
 Vorher prüfen, ob ein vorhandenes Hormon das Gewünschte schon trägt: „mehr Geduld“ ist meist das Wärme-Profil mit anderem Hinweis, „mehr Fokus“ das Profil `tempo`. Laut `docs/PROFIL.md` sind die fünf Hormone für alle Rollen gleich; ein sechstes ist eine Entscheidung des Owners und gehört als Vorschlag mit Begründung vorgelegt, nicht eingebaut.
 
