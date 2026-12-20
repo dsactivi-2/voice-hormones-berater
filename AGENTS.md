@@ -26,7 +26,7 @@ skills/
 scripts/pakete.sh            prüft und baut dist/*.plugin und dist/*.skill
 scripts/katalog.py           erzeugt references/katalog.md aus einem Klon des Pakets
 tests/check.py               Manifeste, Versionen, Frontmatter, Verweise
-docs/                        Architektur, Benutzung, Installation, Entwicklung, Entscheidungen, Prüfstand
+docs/                        Architektur, Benutzung, Installation, Abhängigkeiten, Entwicklung, Entscheidungen, Prüfstand
 docs/forschung/              Originale der arXiv-Recherche vom 14.12.2026
 ```
 
@@ -58,4 +58,4 @@ docs/forschung/              Originale der arXiv-Recherche vom 14.12.2026
 | Katalog neu erzeugen | `python3 scripts/katalog.py <Klon von voice-hormones> > skills/voice-hormones-dosierung/references/katalog.md` |
 | Rezept nachrechnen (im Klon des Pakets) | `PYTHONPATH=src python3 -m voice_hormones simulieren <profil oder datei> <lage[:stärke]> …` |
 
-Python ab 3.11, keine weiteren Abhängigkeiten.
+Die Skripte dieses Repos brauchen Python ab 3.11 und sonst nichts. Was die Skills und der Ziel-Agent brauchen, steht in [`docs/ABHAENGIGKEITEN.md`](docs/ABHAENGIGKEITEN.md).

@@ -43,4 +43,4 @@ hermes -p <profil> tools enable --platform cli skills
 
 ## Was das Plugin braucht
 
-Nichts außer dem Agenten selbst. Keine MCP-Server, keine Umgebungsvariablen, keine Secrets. Für `pruefen` und `simulieren` braucht der Agent einen Klon von `dsactivi-2/voice-hormones` und Python ab 3.11.
+Nichts außer dem Agenten selbst. Keine MCP-Server, keine Umgebungsvariablen, keine Secrets. Für `pruefen` und `simulieren` braucht der Agent einen Klon von `dsactivi-2/voice-hormones`. Installiert verlangt das Paket Python 3.12 oder 3.13; die Kommandozeile läuft im Klon auch ohne Installation mit `PYTHONPATH=src python3 -m voice_hormones …`. Alles Weitere in [ABHAENGIGKEITEN.md](ABHAENGIGKEITEN.md).

@@ -60,6 +60,7 @@ Mehr Beispiele und der ganze Weg: [docs/BENUTZUNG.md](docs/BENUTZUNG.md).
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Installieren, alte Einträge abschalten |
 | [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) | Wie das Paket rechnet, wie die Bausteine zusammenspielen |
 | [docs/ENTSCHEIDUNGEN.md](docs/ENTSCHEIDUNGEN.md) | Was entschieden ist und warum |
+| [docs/ABHAENGIGKEITEN.md](docs/ABHAENGIGKEITEN.md) | Was Plugin, Skills und Ziel-Agent brauchen |
 | [docs/PRUEFSTAND.md](docs/PRUEFSTAND.md) | Was geprüft ist und was nicht |
 | [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md) | Prüfen, bauen, Paket-Version übernehmen |
 | [docs/forschung/](docs/forschung/) | Originale der arXiv-Recherche |

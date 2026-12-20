@@ -4,7 +4,7 @@
 
 ### Added
 - `AGENTS.md` und `CLAUDE.md` mit den Regeln für die Arbeit am Repo.
-- Projektdokumentation unter `docs/`: Architektur, Benutzung, Installation, Entwicklung, Entscheidungen, Prüfstand.
+- Projektdokumentation unter `docs/`: Architektur, Benutzung, Installation, Abhängigkeiten, Entwicklung, Entscheidungen, Prüfstand.
 - Originale der arXiv-Recherche unter `docs/forschung/`.
 
 ### Changed
