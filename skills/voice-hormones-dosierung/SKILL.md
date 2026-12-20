@@ -81,20 +81,22 @@ Rechnung für die erste Meldung: `Wert = Grundwert + Delta × Faktor`. Beispiel 
 Grenzen:
 
 - **Abstand zur Schwelle:** Ein Grundwert bleibt mindestens 0,10 unter jeder Schwelle, die mit `>=` auf ihn prüft, sonst sitzt der Agent dauerhaft in diesem Profil. Bei den eingebauten Schwellen heißt das: `cortisol` höchstens 0,50, `adrenalin` 0,40, `dopamin` 0,60, `oxytocin` 0,55, `gaba` 0,70. Das ist eine Erfahrungsregel, nicht gemessen.
-- **Kopplung beachten:** Das Ziel-Profil verlangt `cortisol` unter 0,40. Ein `cortisol`-Grundwert ab 0,40 sperrt es dauerhaft.
+- **Kopplung beachten:** Das Ziel-Profil verlangt `cortisol` unter 0,40. Ein `cortisol`-Grundwert ab 0,40 erschwert es: Erreichbar bleibt es dann nur über Lagen, die `cortisol` selbst senken. Geprüft an `stepsales_de`: Mit Grundwert 0,40 führt `kaufsignal` (`cortisol` −0,10) weiter zu `abschluss`.
 - **Schritte:** Grundwerte um 0,05 bis 0,10 ändern, Deltas um 0,05 bis 0,10. Ein Delta von 0,10 bis 0,25 schiebt nur, ab etwa 0,40 löst eine einzelne Meldung das Profil aus.
 - **Eine Änderung, dann `simulieren`.**
 
 ## Schritt 4: Anpassen nach Symptom
 
+Die Zahlen gelten für `stepsales_de` und sind dort mit der Engine nachgerechnet. In einem anderen Profil vor dem Vorschlag mit `simulieren` prüfen, ob die Änderung die Schwelle wirklich überschreitet oder unterschreitet: Eine Schwelle, die genau auf dem erreichten Wert liegt, ändert nichts.
+
 | „Der Agent …“ | Änderung im Profil |
 |---|---|
-| wirkt kalt, abfertigend | `oxytocin` Grundwert 0,40 → 0,50; Hinweis des Wärme-Profils prüfen |
-| drängt, wirkt pushy | Schwelle `dopamin` im Ziel-Profil 0,70 → 0,75, oder Delta von `interesse` senken; Hinweis des Ziel-Profils entschärfen |
+| wirkt kalt, abfertigend | `oxytocin` Grundwert 0,40 → 0,50, dann reicht schon schwach gezeigtes Vertrauen für das Wärme-Profil; Hinweis des Wärme-Profils prüfen |
+| drängt, wirkt pushy | Schwelle `dopamin` im Ziel-Profil 0,70 → 0,80 (0,75 ändert nichts, `kaufsignal` erreicht genau 0,75), oder Delta von `kaufsignal` senken; Hinweis des Ziel-Profils entschärfen |
 | ist zu passiv, greift Gelegenheiten nicht auf | Schwelle `dopamin` 0,70 → 0,60, oder `dopamin` Grundwert 0,40 → 0,50 |
-| wird zu schnell knapp | Schwelle `adrenalin` 0,50 → 0,55, oder Delta von `zeitdruck` senken |
+| wird zu schnell knapp | Schwelle `adrenalin` 0,50 → 0,70, dann löst erst deutlicher Zeitdruck `tempo` aus (0,55 ändert nichts, `zeitdruck` erreicht 0,65), oder Delta von `zeitdruck` senken |
 | wird zu schnell defensiv | `cortisol` Grundwert 0,20 → 0,15, oder `deeskalation` erst ab 0,65 |
-| reagiert auf Ärger zu spät | Delta `cortisol` in `gereizt` erhöhen, oder `deeskalation` ab 0,55 |
+| reagiert auf Ärger zu spät | bei Stärke mittel löst `gereizt` schon aus (0,60). Soll auch schwach gezeigter Ärger reichen: `deeskalation` ab 0,40. Nebenwirkung: Dann löst auch `skepsis` bei mittel aus. Sonst den `text` der Lage `gereizt` schärfen |
 | gibt nicht auf, hakt nach | `gaba` Grundwert 0,10 → 0,20, `beenden` ab 0,70 |
 | bleibt zu lange in einer Lage | `decay` 0,3 → 0,4 (wirkt auf alle Hormone) |
 | springt zu oft hin und her | `decay` senken, oder `max_hints` prüfen |
