@@ -2,7 +2,7 @@
 
 Ein Plugin für Coding-Agenten (Claude Desktop, Claude Code, Codex, Hermes), das den ganzen Weg zu einem Hormon-Profil für [voice-hormones](https://github.com/dsactivi-2/voice-hormones) abdeckt: beraten, dosieren, eintragen, Hinweise schreiben, einbauen.
 
-Stand: Version 0.3.0, passend zum Paket voice-hormones v0.3.1.
+Stand: Version 0.4.0, passend zum Paket voice-hormones v0.3.1.
 
 ## Inhalt
 
@@ -20,7 +20,9 @@ Die vier Skills `-profil`, `-anweisungen`, `-einbau` und `-hermes` stammen aus d
 
 ## So ist es gedacht
 
-Das Paket rechnet mit **fünf Hormonen** (`cortisol`, `dopamin`, `oxytocin`, `adrenalin`, `gaba`), Werten von 0 bis 1 und Regeln mit Schwellen. Ein Hormon wirkt nur über seine Regel. `cortisol` und `gaba` bleiben immer aktiv, die anderen drei sind je Einsatzfall wählbar. Ein nicht benötigtes Hormon wird abgeschaltet, indem der Grundwert auf 0,00 gesetzt **und** das Hormon aus den Deltas aller Lagen gestrichen wird.
+Das Paket rechnet mit **fünf Hormonen** (`cortisol`, `dopamin`, `oxytocin`, `adrenalin`, `gaba`), Werten von 0 bis 1 und Regeln mit Schwellen. Ein Hormon wirkt nur über seine Regel. Dazu kommen die **Lagen**, die das Modell meldet; sie sind je Rolle verschieden (`stepsales_de` hat elf). Der Berater analysiert den Einsatzfall zuerst über die Lagen, dann über die Hormone.
+
+Alle fünf Hormone stehen in jedem Profil. `cortisol` und `gaba` bleiben immer aktiv, die anderen drei werden je Einsatzfall auf null gesetzt: Grundwert 0,00 **und** das Hormon aus den Deltas aller Lagen. Gelöscht wird keins, damit es sich jederzeit wieder einschalten lässt. Der Katalog aller eingebauten Profile liegt unter `skills/voice-hormones-dosierung/references/katalog.md`.
 
 Das Artefakt „Hormon-Regler“ zeigt ein Forschungsmodell mit zehn Hormonen von 0 bis 100. Es hilft, einen Charakter zu beschreiben. Was das Paket tut, zeigt nur `python -m voice_hormones simulieren`.
 
@@ -80,6 +82,7 @@ Der übliche Weg:
 ```bash
 python3 tests/check.py     # Manifeste, Versionen, Frontmatter, Verweise
 bash scripts/pakete.sh     # prüft und baut dist/
+python3 scripts/katalog.py ~/voice-hormones > skills/voice-hormones-dosierung/references/katalog.md   # nach einer neuen Paket-Version
 ```
 
 Bei einer neuen Version die Nummer in `.claude-plugin/plugin.json` und `plugin.json` gleich setzen und einen Abschnitt in `CHANGELOG.md` anlegen; `tests/check.py` prüft beides.

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] – 2026-12-20
+
+### Added
+- Katalog `skills/voice-hormones-dosierung/references/katalog.md`: Hormone, Lagen mit Deltas und Regeln aller sechs eingebauten Profile, erzeugt mit `scripts/katalog.py` aus voice-hormones 0.3.1.
+- Dosierung, Schritt 1: Einsatzfall erst über die Lagen analysieren (behalten, streichen, ergänzen), dann über die Hormone.
+
+### Changed
+- Feste Regel in Dosierung, Ablauf und Agent: Alle fünf Hormone stehen in jedem Profil; nicht benötigte werden auf null gesetzt, nie gelöscht.
+
 ## [0.3.0] – 2026-12-20
 
 ### Changed

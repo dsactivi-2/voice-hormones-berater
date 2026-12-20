@@ -1,6 +1,6 @@
 ---
 name: voice-hormones-dosierung
-description: Wählt und dosiert die Hormone eines voice-hormones-Profils – welche der fünf Hormone ein Einsatzfall braucht, wie ein nicht benötigtes Hormon sauber abgeschaltet wird, welche Grundwerte, Deltas und Schwellen passen, was bei „zu kalt“, „zu pushy“ oder „zu nervös“ zu ändern ist und wie der Hormon-Regler und der Forschungs-Katalog dazu passen. Verwenden bei „welche Hormone braucht der Agent“, „Hormon auf null setzen“, „Grundwert einstellen“, „der Agent wirkt zu …“ oder „weiteres Hormon ergänzen“, auch ohne das Wort Skill.
+description: Wählt und dosiert Hormone und Lagen eines voice-hormones-Profils – welche Lagen und welche der fünf Hormone ein Einsatzfall braucht, wie ein nicht benötigtes Hormon sauber auf null gesetzt wird, welche Grundwerte, Deltas und Schwellen passen, was bei „zu kalt“, „zu pushy“ oder „zu nervös“ zu ändern ist und wie der Hormon-Regler und der Forschungs-Katalog dazu passen. Verwenden bei „welche Hormone braucht der Agent“, „welche Lagen braucht der Agent“, „Hormon auf null setzen“, „Grundwert einstellen“, „der Agent wirkt zu …“ oder „weiteres Hormon ergänzen“, auch ohne das Wort Skill.
 ---
 
 # Hormone auswählen und dosieren
@@ -8,6 +8,8 @@ description: Wählt und dosiert die Hormone eines voice-hormones-Profils – wel
 Dieser Skill sagt, **welche Werte** in ein voice-hormones-Profil gehören und warum. Das Eintragen macht `voice-hormones-profil`, die Hinweis-Texte `voice-hormones-anweisungen`, den Einbau `voice-hormones-einbau` (LiveKit) oder `voice-hormones-hermes` (Hermes). Den Gesamtablauf beschreibt `hormon-berater-anleitung`.
 
 Maßgeblich ist das Paket im Repo `dsactivi-2/voice-hormones` (`docs/PROFIL.md`, `src/voice_hormones/engine.py`). Ist es erreichbar, geht es diesem Skill vor. Stand dieses Skills: Paket v0.3.1.
+
+**Nachschlagen:** [`references/katalog.md`](references/katalog.md) enthält für alle sechs eingebauten Profile die Hormone mit Grundwert, jede Lage mit ihren Deltas und die Regeln mit Schwellen. Lies den Abschnitt des Ausgangsprofils, bevor du Zahlen nennst.
 
 ## So rechnet das Paket
 
@@ -20,11 +22,28 @@ Jede Empfehlung muss in diese Mechanik passen, sonst hat sie keine Wirkung:
 - **Regeln** (`[[rules]]`): Schwellen auf den Werten bestimmen das Profil (`deeskalation`, `tempo`, …). Die erste passende Regel gilt.
 - **Hinweis** (`[directives]`): Wechselt das Profil, bekommt die Agentin den Hinweis dazu.
 
+Ein Profil hat damit zwei Arten von Stellgrößen: die **fünf Hormone** (in allen Rollen gleich) und die **Lagen** (je Rolle verschieden, bei `stepsales_de` elf). Die Anpassung an einen Einsatzfall läuft zuerst über die Lagen, dann über die Hormone.
+
 Daraus folgt: **Ein Hormon wirkt nur über eine Regel.** Ein Wert, auf den keine Regel prüft, ändert am Gespräch nichts. Und die Hormone beeinflussen sich im Paket nicht gegenseitig; ein Zusammenhang wie „Vertrauen senkt Anspannung“ steht als Delta in der Lage (`vertrauen` hat `cortisol = -0.15`).
 
-## Schritt 1: Welche Hormone braucht der Einsatzfall
+## Schritt 1: Einsatzfall analysieren – erst Lagen, dann Hormone
 
-| Hormon | Führt zu Profil | Einordnung | Abschalten, wenn … |
+### Lagen
+
+Frag, was die Gesprächspartner in diesem Einsatzfall typischerweise sagen, und gleiche das mit den Lagen des Ausgangsprofils ab (`references/katalog.md`):
+
+- **Behalten:** jede Lage, die im Einsatzfall vorkommt.
+- **Streichen:** Lagen, die nie vorkommen, etwa `kaufsignal` bei einem reinen Auskunfts-Bot. Weniger Lagen heißt weniger Verwechslung beim Melden. Geprüft: Eine gestrichene Lage kann danach nicht mehr gemeldet werden, `pruefen` bleibt OK.
+- **Ergänzen:** Situationen, die fehlen, etwa `reklamation`. Eine neue Lage braucht einen `text`, der am Gesagten hängt und sich mit keiner anderen Lage überschneidet, und `deltas` nach dem Vorbild einer ähnlichen Lage. Geprüft: `reklamation` mit `cortisol = 0.20, dopamin = -0.10` führt bei Stärke mittel zu keinem Wechsel, bei hoch zu `deeskalation`.
+- **Nie anfassen:** `neutral` (ohne sie meldet `pruefen` einen Fehler), `schlechte_nachricht` und `endgueltiges_nein`.
+
+Wird eine Lage gestrichen oder ergänzt, die Aufzählung in `voice_section` mit anpassen; `backend_section` setzt die Liste über `{situations}` selbst ein.
+
+### Hormone
+
+Alle fünf Hormone bleiben **immer im Profil stehen**, in jedem Einsatzfall. Ein nicht benötigtes Hormon wird auf null gesetzt (Schritt 2), nicht gelöscht. So bleibt jedes Profil gleich aufgebaut, und das Hormon lässt sich später wieder einschalten, indem Grundwert und Deltas zurückkommen.
+
+| Hormon | Führt zu Profil | Einordnung | Auf null setzen, wenn … |
 |---|---|---|---|
 | `cortisol` | `deeskalation` (ab 0,60) | Pflicht | nie: schützt bei Ärger und Misstrauen |
 | `gaba` | `beenden` (ab 0,80) | Pflicht | nie: trägt Rückzug und „nicht mehr anrufen“ |
@@ -36,7 +55,7 @@ Für Telefon-Agenten im Vertrieb, Recruiting und Support sind alle fünf sinnvol
 
 Die Auswahl ist ein Vorschlag an den Owner, mit einem Satz Begründung je abgeschaltetem Hormon.
 
-## Schritt 2: Ein Hormon abschalten („auf null“)
+## Schritt 2: Ein Hormon auf null setzen
 
 Nur den Grundwert auf 0 zu setzen reicht nicht: Die Deltas der Lagen heben den Wert weiter an, und die Regel greift trotzdem. Geprüft an einer Kopie von `stepsales_de`: Mit `adrenalin` Grundwert 0,00 und unveränderten Deltas führt `zeitdruck:hoch` weiter zu `tempo` (Wert 0,68).
 
@@ -49,7 +68,9 @@ So ist das Hormon wirklich aus:
 5. Regel und Hinweis des zugehörigen Profils dürfen bleiben; die Regel wird nie erreicht. Wer aufräumen will, entfernt Regel und Hinweis gemeinsam.
 6. `pruefen` muss OK melden. Mit `simulieren` die Lage durchspielen, die das Hormon früher ausgelöst hat: Der Wert bleibt bei 0,00, das Profil wechselt nicht.
 
-Den Block `[hormones.<name>]` ganz zu löschen geht auch, verlangt aber, das Hormon zusätzlich aus den `set`-Zeilen der Sonderlagen und aus den Regeln zu entfernen. Das ändert geschützte Bausteine und ist deshalb nicht der Standardweg.
+Den Block `[hormones.<name>]` nicht löschen: Das verlangt Eingriffe in die `set`-Zeilen der Sonderlagen und in die Regeln, also in geschützte Bausteine, und das Profil weicht dann im Aufbau von allen anderen ab.
+
+**Wieder einschalten:** Grundwert und Deltas aus dem Ausgangsprofil zurückholen (`references/katalog.md`), dann `simulieren`.
 
 ## Schritt 3: Grundwerte, Deltas, Schwellen
 
@@ -117,8 +138,9 @@ Als **ENTWURF mit Datum** vorlegen, nichts eintragen ohne Freigabe:
 
 ```
 Ausgangsprofil: support_de
+Lagen:          gestrichen –; ergänzt –
 Aktive Hormone: cortisol, gaba, dopamin, oxytocin
-Abgeschaltet:   adrenalin (Chat-Bot, kein Zeitdruck-Profil gewünscht)
+Auf null:       adrenalin (Chat-Bot, kein Zeitdruck-Profil gewünscht)
 Grundwerte:     oxytocin 0.40 → 0.50 (schneller geduldig)
 Schwellen:      unverändert
 Deltas:         unverändert
