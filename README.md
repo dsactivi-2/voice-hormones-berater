@@ -77,7 +77,7 @@ Die Skills `-profil`, `-anweisungen`, `-einbau` und `-hermes` stammen aus dem Pa
 
 ## Hilfsmittel außerhalb des Repos
 
-- Artefakt „Hormon-Regler“: https://claude.ai/artifact/9FJ9NegKyQT6DDYyMzfj5r (Forschungsmodell mit zehn Hormonen, nicht das Paket)
+- Hormon-Regler: [`docs/hormon-regler/index.html`](docs/hormon-regler/index.html) im Browser öffnen, Artefakt: https://claude.ai/artifact/9FJ9NegKyQT6DDYyMzfj5r (Forschungsmodell mit zehn Hormonen, nicht das Paket)
 - Sheet „Hormon-Katalog voice-hormones“: https://claude.ai/artifact/6CeGqFzxWbSTDdv1NoKnMT
 
 Keine MCP-Server, keine Umgebungsvariablen, keine Secrets.
