@@ -32,6 +32,7 @@ tests/paket.py               Abgleich mit einem Klon des Pakets: Stand, Skills, 
 .github/workflows/pruefen.yml  Prüfungen für Pull Requests und main: beide Tests, Paketbau, gitleaks
 docs/                        Architektur, Benutzung, Installation, Abhängigkeiten, Entwicklung, Entscheidungen, Prüfstand
 docs/forschung/              Originale der arXiv-Recherche vom 14.12.2026
+docs/hormon-regler/          Hormon-Regler als eigenständige HTML-Seite (Forschungsmodell, Kopie des Artefakts)
 ```
 
 ## Regeln

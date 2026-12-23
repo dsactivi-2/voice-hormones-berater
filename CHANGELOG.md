@@ -5,6 +5,7 @@
 ### Added
 - `.github/workflows/pruefen.yml`: Prüfungen für jeden Pull Request und jeden Stand auf `main` – `tests/check.py`, `tests/paket.py` gegen das Paket v0.3.1 (Python 3.11 und 3.13), Paketbau, gitleaks über die ganze Historie.
 - `.github/dependabot.yml`: monatliche Updates für die verwendeten GitHub Actions.
+- `docs/hormon-regler/index.html`: Hormon-Regler als eigenständige HTML-Seite, Kopie des Artefakts vom 19.12.2026 ohne dessen Plattform-Skript. Weiter Forschungsmodell mit zehn Hormonen, nicht das Paket (E7).
 
 ### Changed
 - `tests/paket.py` vergleicht den Katalog ohne die Zeile mit dem Commit; ein Doku-Commit im Paket lässt den Test nicht mehr scheitern.
